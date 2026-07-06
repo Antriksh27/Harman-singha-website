@@ -1,0 +1,1449 @@
+@import "tailwindcss";
+@import "./editorial.css";
+/* Typography / Fonts */
+@font-face {
+  font-family: 'Riccione-Serial';
+  src: url("https://www.emilieaubry.com/wp-content/themes/emile-aubry/src/fonts/Riccione-Serial-Light-Regular.woff2") format("woff2"),
+       url("https://www.emilieaubry.com/wp-content/themes/emile-aubry/src/fonts/Riccione-Serial-Light-Regular.woff") format("woff");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Riccione-Serial';
+  src: url("https://www.emilieaubry.com/wp-content/themes/emile-aubry/src/fonts/Riccione-Serial-Light-RegularItalic.woff2") format("woff2"),
+       url("https://www.emilieaubry.com/wp-content/themes/emile-aubry/src/fonts/Riccione-Serial-Light-RegularItalic.woff") format("woff");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PP Neue Montreal';
+  src: url("https://www.emilieaubry.com/wp-content/themes/emile-aubry/src/fonts/PPNeueMontreal-Medium.woff2") format("woff2"),
+       url("https://www.emilieaubry.com/wp-content/themes/emile-aubry/src/fonts/PPNeueMontreal-Medium.woff") format("woff");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Billie-Eilish';
+  src: url('./fonts/billie-eilish.otf') format('opentype'),
+       url('./fonts/billie-eilish.ttf') format('truetype');
+  font-weight: 100 900; /* match any font-weight (e.g. 300) requested by wordmark */
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   EDITORIAL DESIGN SYSTEM — HARMAN SINGHA
+   Two typefaces. One weight. One scale. One opacity grammar.
+   No element on this site is styled individually.
+   Every value below is the only source of truth.
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+:root {
+
+  /* ── Colour ─────────────────────────────────── */
+  --brand-black:       #000000;
+  --brand-white:       #F5F3EE;  /* Primary off‑white */
+  --transparent-black: rgba(0,0,0,.08);
+  --transparent-white: hsla(0,0%,100%,.08);
+  --primary:          #F5F3EE;
+  --secondary:        rgba(245,243,238,.72);
+  --meta:             rgba(245,243,238,.38);
+  --ghost:            rgba(245,243,238,.18);
+  --white: var(--primary);
+  --black: #000000;
+
+  /* ── Type Families ──────────────────────────── */
+  --type-serif: "Cormorant Garamond", Georgia, serif;
+  --type-sans:  "Inter", sans-serif;
+  /* Legacy aliases — do not add new uses */
+  --ff-canela: var(--type-serif);
+  --ff-haas:   var(--type-sans);
+
+  /* ── Scale ───────────────────────────────────
+     Modular, ~1.28 ratio. Every step is one level of hierarchy.
+     Change html font-size → every size updates in proportion. */
+  --scale-display:   0.245rem;  /* Masthead / wordmark              ≈ 24.5px (reduced ~11%) */
+  --scale-headline:  0.28rem;   /* Section headings, synopsis title  ≈ 28px (increased ~8%) */
+  --scale-title:     0.175rem;  /* Section headings, synopsis title  ≈ 18px */
+  --scale-body:      0.137rem;  /* Editorial body text               ≈ 14px */
+  --scale-label:     0.107rem;  /* Navigation, tabs                  ≈ 11px */
+  --scale-micro:     0.095rem;  /* Index, platform, year, metadata   ≈ 10px */
+
+  /* ── Weight ──────────────────────────────────
+     One weight for everything. Hierarchy through size and tone, not boldness. */
+  --weight: 300;
+
+  /* ── Tracking ────────────────────────────────
+     Serif: naturally tight. Label caps: wide. Metadata: slight. */
+  --track-serif:   0.02em;   /* Editorial headlines, display       */
+  --track-wide:    0.20em;   /* Navigation, all-caps UI labels     */
+  --track-meta:    0.08em;   /* Metadata captions                  */
+
+  /* ── Leading ─────────────────────────────────
+     Body breathes. Titles are compact. Display is monoline. */
+  --lead-display:  1.0;
+  --lead-title:    1.12;
+  --lead-body:     1.65;
+  --lead-tight:    1.1;
+
+  /* ── Opacity Grammar ─────────────────────────
+     Not per-element. A grammar with five values only.
+     If an opacity isn't in this list, it doesn't exist in this design. */
+  --tone-full:   1.0;    /* Active, selected, primary text         */
+  --tone-high:   0.80;   /* Visible, secondary text                */
+  --tone-mid:    0.45;   /* Inactive states, resting navigation    */
+  --tone-low:    0.22;   /* Deeply supporting (index numbers)      */
+  --tone-ghost:  0.14;   /* Metadata — platform, year              */
+
+  /* ── Easing ──────────────────────────────────*/
+  --ease-editorial: cubic-bezier(.22,.61,.36,1);
+
+}
+
+/* Fluid Layout Configuration */
+html {
+  box-sizing: border-box;
+  font-size: 6.69vw;
+  overflow-x: hidden;
+}
+
+@media screen and (max-width: 768px) {
+  :root {
+    /* Adjust typographic scale for mobile where 1rem = 16px instead of ~100px */
+    --scale-display:   1.53rem;
+    --scale-headline:  1.75rem;
+    --scale-title:     1.09rem;
+    --scale-body:      0.85rem;
+    --scale-label:     0.67rem;
+    --scale-micro:     0.59rem;
+  }
+  html {
+    /* 4.2667vw ≈ 16px at 375px — standard mobile baseline.
+       The desktop 6.69vw scale is intentionally large for cinema aesthetics;
+       mobile needs a human-readable baseline. */
+    font-size: 4.2667vw;
+  }
+}
+
+*, :after, :before {
+  box-sizing: inherit;
+}
+
+body {
+  background-color: var(--brand-black);
+  color: var(--brand-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Default to the sans — the system overrides per-element */
+  font-family: var(--type-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: var(--weight);
+
+  /* OpenType — the invisible layer that separates premium typography */
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  font-feature-settings: "kern" 1, "liga" 1, "clig" 1, "calt" 1, "onum" 1;
+  text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
+
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   TYPE SYSTEM — 6 SEMANTIC CLASSES
+   Every text element on this site maps to exactly one of these.
+   No ad-hoc font-size, letter-spacing, or opacity anywhere else.
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+/* DISPLAY — Wordmark / masthead. Top of the hierarchy. Serif. */
+.t-display {
+  font-family: var(--type-serif);
+  font-size:   var(--scale-display);
+  font-weight: var(--weight);
+  letter-spacing: var(--track-serif);
+  line-height: var(--lead-display);
+  color: rgba(255, 255, 255, var(--tone-full));
+}
+
+/* HEADLINE — Film titles, overlay section display. Serif. */
+.t-headline, .a1 {
+  font-family: var(--type-serif);
+  font-size:   var(--scale-headline);
+  font-weight: var(--weight);
+  letter-spacing: var(--track-serif);
+  line-height: var(--lead-title);
+  color: rgba(255, 255, 255, var(--tone-full));
+}
+
+/* BODY — Editorial descriptions, synopses, chapters. Serif. */
+.t-body, .a2 {
+  font-family: var(--type-serif);
+  font-size:   var(--scale-body);
+  font-weight: var(--weight);
+  letter-spacing: 0;
+  line-height: var(--lead-body);
+  color: rgba(255, 255, 255, var(--tone-high));
+}
+
+/* FUNCTIONAL — Contact values, prominent overlay sans. */
+.t-functional, .b1 {
+  font-family: var(--type-sans);
+  font-size:   var(--scale-title);
+  font-weight: var(--weight);
+  letter-spacing: 0.03em;
+  line-height: var(--lead-body);
+  color: rgba(255, 255, 255, var(--tone-full));
+}
+
+/* LABEL — Navigation, category tabs, credit markers. Sans uppercase. */
+.t-label, .b2 {
+  font-family: var(--type-sans);
+  font-size:   var(--scale-label);
+  font-weight: var(--weight);
+  letter-spacing: var(--track-wide);
+  line-height: var(--lead-tight);
+  color: rgba(255, 255, 255, var(--tone-mid));
+}
+
+/* META — Index numbers, platform, year. Almost invisible. Sans. */
+.t-meta, .b3 {
+  font-family: var(--type-sans);
+  font-size:   var(--scale-micro);
+  font-weight: var(--weight);
+  letter-spacing: var(--track-meta);
+  line-height: var(--lead-tight);
+  color: rgba(255, 255, 255, var(--tone-ghost));
+}
+
+/* Animated Fine Film Grain Layer */
+.film-grain {
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  right: -50%;
+  bottom: -50%;
+  width: 200%;
+  height: 200%;
+  background: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+  opacity: 0.025; /* extremely subtle 2.5% opacity */
+  pointer-events: none;
+  z-index: 99;
+  animation: grain 1.2s steps(8) infinite;
+}
+
+@keyframes grain {
+  0%, 100% { transform:translate(0, 0); }
+  10% { transform:translate(-1%, -1%); }
+  20% { transform:translate(-2%, 1%); }
+  30% { transform:translate(1%, -2%); }
+  40% { transform:translate(-1%, 3%); }
+  50% { transform:translate(-2%, 1%); }
+  60% { transform:translate(1%, 2%); }
+  70% { transform:translate(3%, -2%); }
+  80% { transform:translate(-2%, 1%); }
+  90% { transform:translate(1%, -3%); }
+}
+
+/* Cinematic Vignette Overlay */
+.vignette {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, transparent 55%, rgba(0, 0, 0, 0.35) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Cinematic Video Overlay — cool-tinted to remove yellow warmth */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Very slightly cool: mix of black + the faintest blue-gray to desaturate warmth */
+  background: rgba(4, 8, 18, 0.13);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Sequential Opening Credit Fades */
+.home_slider {
+  /* Video is the canvas — always present, no staged reveal */
+  opacity: 1;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+/* Slider track: fill the full viewport */
+.home-splide,
+.splide__track,
+.splide__list {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each slide stacks on top of each other */
+.splide__slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Video fills the slide */
+.media-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.98); /* barely-there grade — pulls all clips to the same black level */
+}
+
+/* nav-logo definition relocated below */
+
+
+.header-nav {
+  /* Always visible — no staged fade. Navigation exists, it doesn't perform. */
+  opacity: 0.75;
+}
+
+.pagination-container {
+  opacity: 0;
+  transition: opacity 1000ms var(--ease-editorial);
+}
+.homepage.stage-4 .pagination-container {
+  opacity: 1;
+}
+
+/* Header & Wordmark Signature styling */
+header.page-header {
+  left: 0;
+  padding: .58rem 0 0 0;
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  opacity: 0.8;
+  transition: opacity 1200ms var(--ease-editorial);
+}
+
+/* When overlay is open, header steps back so its buttons don't intercept clicks */
+.has-active-overlay header.page-header {
+  pointer-events: none;
+}
+
+header.page-header:hover {
+  opacity: 1;
+}
+
+header.page-header .header-container {
+  padding: 0 .38rem; /* strict left/right margins matching timeline grid */
+}
+
+@media screen and (max-width: 768px) {
+  header.page-header .header-container {
+    padding: 0 1rem; /* ~16px at mobile baseline */
+  }
+}
+
+header.page-header .header-container {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start; /* allows nav columns with submenus to expand downward */
+  position: relative;
+}
+
+/* On desktop, nav-row is an invisible wrapper so nav-left and nav-right remain direct flex children of header-container */
+.nav-row {
+  display: contents;
+}
+
+.chapter-navigation {
+  display: flex;
+  gap: 48px;
+  align-items: flex-start; /* allow columns to grow downward for submenus */
+}
+
+/* ── nav-link parent text ─────────────────────────── */
+.nav-link {
+  font-family: "Inter", sans-serif;
+  font-size: 0.137rem;   /* ~14px */
+  font-weight: 500;      /* Inter Medium */
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.75); /* resting 75% */
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: color 200ms var(--ease-editorial);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: rgba(255, 255, 255, 1); /* full on hover / active */
+}
+
+/* ── Editorial hover column ───────────────────────── */
+.nav-column {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Submenu list — pure typography, no chrome */
+.nav-submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  /* padding-top bridges the 18px gap so hover stays forgiving */
+  padding-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px; /* 10-12px between items */
+  white-space: nowrap;
+
+  /* Hidden state — quick exit so it doesn't linger */
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition:
+    opacity   300ms ease,
+    transform 300ms ease;
+}
+
+.nav-submenu.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  /* Luxury enter — slow decelerate with a tiny delay before firing */
+  transition:
+    opacity   700ms cubic-bezier(0, 0, 0.2, 1),
+    transform 700ms cubic-bezier(0, 0, 0.2, 1);
+  transition-delay: 80ms;
+}
+
+/* Submenu item typography */
+.nav-submenu-item {
+  display: block;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+
+  font-family: "Inter", sans-serif;
+  font-size: 0.127rem;   /* ~13px */
+  font-weight: 400;      /* Regular */
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.55); /* resting 55% */
+  transition: color 150ms var(--ease-editorial);
+}
+
+.nav-submenu-item:hover {
+  color: rgba(255, 255, 255, 1);
+}
+
+.chapter-wordmark {
+  position: absolute;
+  left: 50%;
+  transform: translateX(calc(-50% + 0.05rem));
+  white-space: nowrap;
+  opacity: 1;
+  /* Slight top offset so it sits level with the nav-link text */
+  padding-top: 0.01rem;
+
+  /* Cormorant Garamond Medium — editorial masthead */
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: var(--scale-display);
+  font-weight: 500; /* Medium */
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 1);
+  line-height: 1;
+
+  /* OpenType refinements */
+  font-kerning: normal;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  font-optical-sizing: auto;
+}
+
+/* ── Desktop nav alignment ───────────────────────── */
+@media screen and (min-width: 769px) {
+  .nav-left {
+    transform: translateY(0);
+    transition: transform 400ms var(--ease-editorial);
+  }
+  .chapter-wordmark {
+    transform: translate(calc(-50% + 0.05rem), 0);
+    transition: transform 400ms var(--ease-editorial);
+  }
+  .nav-right {
+    transform: translateX(-0.2rem); /* Even slighter shift */
+    transition: transform 400ms var(--ease-editorial);
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   MOBILE — max-width: 768px
+   Clean, professional, editorial
+   ══════════════════════════════════════════════════ */
+@media screen and (max-width: 768px) {
+
+  /* ────────────────────────────────────────────────
+     HEADER
+     Row 1: HARMAN SINGHA  (centred, full width)
+     Row 2: WORK  STORY  CONTACT  (evenly spaced)
+  ──────────────────────────────────────────────── */
+  header.page-header {
+    padding: 1.5rem 0 0 !important;
+    position: fixed !important;
+    background: none !important; /* no gradient — pure editorial */
+  }
+
+  header.page-header .header-container {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 0.85rem !important;
+    padding: 0 !important;
+    position: relative !important;
+    width: 100% !important;
+  }
+
+  /* ── Row 1: Wordmark ── */
+  .chapter-wordmark {
+    position: static !important;
+    transform: none !important;
+    flex: none !important;
+    order: 0 !important;
+    width: 100%;
+    text-align: center;
+    padding-top: 0 !important;
+    font-size: clamp(15px, 4.8vw, 22px) !important;
+    letter-spacing: 0.16em !important;
+    line-height: 1;
+  }
+
+  /* ── Row 2: nav-row — transparent wrapper on desktop, flex row on mobile ──
+     nav-left and nav-right become display:contents so WORK, STORY, CONTACT
+     are all direct siblings → space-evenly gives perfectly even spacing     */
+  .nav-row {
+    display: flex !important;
+    width: 100% !important;
+    justify-content: space-evenly !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;   /* keep WORK · STORY · CONTACT on one line */
+  }
+
+  /* Both nav groups dissolve into the nav-row flex context */
+  .chapter-navigation.nav-left,
+  .chapter-navigation.nav-right {
+    display: contents !important;
+  }
+
+  /* Each nav-column (WORK / STORY / CONTACT) is now a direct sibling */
+  .nav-column {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;  /* left-aligned */
+    position: relative !important;  /* needed for submenu absolute positioning */
+  }
+
+  /* ── Nav link sizing & tap targets ── */
+  .nav-link {
+    font-size: clamp(14px, 4vw, 18px) !important;
+    letter-spacing: 0.16em !important;
+    min-height: 44px;    /* iOS tap target */
+    display: flex !important;
+    align-items: center;
+    padding: 0 0.5rem;
+    color: rgba(255,255,255,0.8) !important;
+  }
+
+  /* ── Submenus — pure typography, no chrome ── */
+  .nav-submenu {
+    position: absolute !important;
+    top: calc(100% + 2px) !important;
+    left: 0.5rem !important;         /* matches nav-link left padding — text aligns */
+    transform: none !important;      /* no centering offset */
+    max-height: 0;
+    overflow: hidden;
+    transition:
+      opacity   400ms cubic-bezier(0,0,0.2,1),
+      max-height 400ms cubic-bezier(0,0,0.2,1) !important;
+    gap: 0.5rem !important;
+    z-index: 300;
+    background: none !important;
+    backdrop-filter: none !important;
+    border: none !important;
+    padding: 0 !important;
+    white-space: nowrap;
+    text-align: left;                /* left-aligned text */
+  }
+  
+  /* Prevent the right-most menu from cropping off the edge */
+  .align-right .nav-submenu {
+    left: auto !important;
+    right: 0.5rem !important;
+    text-align: right !important;
+  }
+  
+  .nav-submenu.visible {
+    max-height: 16rem;
+    padding: 0.5rem 0 !important;
+    transition-delay: 0ms !important;
+  }
+  .nav-submenu-item {
+    font-size: clamp(14px, 4vw, 16px) !important;
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;     /* left-aligned */
+    color: rgba(255,255,255,0.65) !important;
+    letter-spacing: 0.08em;
+    padding: 0;
+  }
+  
+  .align-right .nav-submenu-item {
+    justify-content: flex-end !important;
+  }
+
+  /* ────────────────────────────────────────────────
+     FILM TITLES — cinematic bottom caption
+     Only the active project shown, large and clear.
+     Swipe left/right on the video to change project.
+  ──────────────────────────────────────────────── */
+  .pagination-container {
+    display: block !important;
+    bottom: calc(2rem + env(safe-area-inset-bottom, 0px)) !important;
+    left: 0 !important;
+    width: 100% !important;
+    padding: 0 1.5rem !important;
+    overflow: visible !important;
+    background: none !important;
+  }
+
+  /* All items hidden */
+  .pagination-item {
+    display: none !important;
+    padding-top: 0 !important;
+  }
+
+  /* Active item only */
+  .pagination-item.active {
+    display: block !important;
+    opacity: 1 !important;
+  }
+
+  .pagination-item.active .num {
+    font-size: 14px !important;
+    letter-spacing: 0.12em;
+    opacity: 0.45;
+    margin-bottom: 0.3rem;
+    display: block;
+  }
+
+  .pagination-item.active .work-name {
+    font-size: clamp(22px, 6.5vw, 32px) !important;
+    letter-spacing: -0.01em !important;
+    line-height: 1.1 !important;
+    margin-bottom: 0.4rem;
+  }
+
+  .pagination-item.active .chapter-meta {
+    display: block !important;
+    font-size: 14px !important;
+    opacity: 0.55;
+    letter-spacing: 0.08em;
+  }
+
+  .pagination-item.active .title-text::after {
+    width: 32px;
+    bottom: -3px;
+  }
+
+  .progress-bar, .progress-bar-bg { display: none !important; }
+  .view-project-label { display: none !important; }
+
+  .pagination-item.active .main-wrap {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0 !important;
+  }
+
+  /* (Video controls mobile rule moved to main controls section below) */
+
+  /* ── Overlay ── */
+  .overlay-body {
+    padding: 4rem 1.25rem 1.5rem !important;
+  }
+  .overlay-close {
+    top: 1rem !important;
+    right: 1rem !important;
+  }
+
+  /* ── Overlay content ── */
+  .work-grid, .case-study, .journal-list, .journal-reader {
+    max-width: 100% !important;
+  }
+  .journal-reader { margin: 0 !important; }
+  .contact-grid {
+    grid-template-columns: 1fr !important;
+    max-width: 100% !important;
+    gap: 1.5rem !important;
+  }
+  .work-card-info .work-title { font-size: 1.4rem; }
+  .case-title { font-size: 2rem; }
+  .serif-text { font-size: 1.2rem; }
+  .chapter-slide { flex: 0 0 82vw !important; }
+
+  /* Fix for all explicit rem font-sizes that shrink too much on mobile */
+  .category-tab { font-size: 14px !important; }
+  .work-card-info .work-platform { font-size: 12px !important; }
+  .case-study-header .num { font-size: 14px !important; }
+  .case-subtitle { font-size: 14px !important; }
+  .section-label { font-size: 12px !important; }
+  .credits-list { font-size: 14px !important; }
+  .story-nav-tab { font-size: 14px !important; }
+  .chapter-num { font-size: 14px !important; margin-bottom: 8px !important; }
+  .chapter-title { font-size: 24px !important; margin-bottom: 12px !important; }
+  .chapter-desc { font-size: 16px !important; }
+  .journal-date { font-size: 12px !important; }
+  .journal-title { font-size: 24px !important; }
+  .journal-excerpt { font-size: 16px !important; }
+  .reader-title { font-size: 32px !important; }
+  .reader-body { font-size: 16px !important; }
+  .reader-excerpt { font-size: 18px !important; }
+  .contact-value { font-size: 18px !important; }
+  .empty-message { font-size: 16px !important; }
+  
+  /* Ensure Close button doesn't blow up */
+  .overlay-close { font-size: 14px !important; }
+}
+
+
+
+
+
+
+
+
+
+/* Timeline Layout */
+.pagination-container {
+  position: fixed;
+  bottom: .5rem;
+  left: 0;
+  width: 100%;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  gap: .83rem; /* +45% horizontal breathing — timeline is the identity */
+  padding: 0 .38rem;
+  transition: opacity 800ms var(--ease-editorial);
+}
+
+
+
+.pagination-item {
+  flex: 1;
+  cursor: pointer;
+  position: relative;
+  padding-top: .22rem; /* pushed the columns down for breathing room */
+  opacity: 0.38; /* quieter inactive titles */
+  transition: opacity 250ms ease-out;
+}
+
+.pagination-item:hover {
+  opacity: 0.65;
+}
+
+.pagination-item.active {
+  opacity: 1 !important; /* Active project has 100% opacity */
+}
+
+.progress-bar-bg {
+  display: none; /* remove background dividers */
+}
+
+/* Cinema timeline progress bar */
+.progress-bar {
+  background-color: #fff;
+  height: 1px;
+  left: 0;
+  opacity: 0;
+  position: absolute;
+  top: 0;
+  transform-origin: left;
+  transform: scaleX(0);
+  width: 100%;
+}
+
+.pagination-item.active .progress-bar {
+  opacity: 1;
+}
+
+.main-wrap {
+  display: flex;
+  gap: .18rem; /* more air between index number and title */
+  align-items: baseline; /* clean horizontal rhythm alignment */
+}
+
+.num {
+  /* t-meta: index numbers are archive metadata — they should barely exist */
+  font-family: var(--type-sans);
+  font-size:   var(--scale-micro); /* Styled using shared micro token */
+  font-weight: var(--weight);
+  letter-spacing: var(--track-meta);
+  line-height: var(--lead-tight);
+  opacity: var(--tone-low);
+}
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.work-name {
+  /* t-headline: film title — Cormorant Garamond Regular */
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size:   var(--scale-headline);
+  font-weight: 400; /* Regular */
+  letter-spacing: -0.01em;
+  line-height: var(--lead-title);
+  color: rgba(255, 255, 255, var(--tone-full));
+  width: fit-content;
+}
+
+.title-text {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.04rem;
+}
+
+/* Active Project Editorial Underline */
+.pagination-item .title-text::after {
+  content: "";
+  position: absolute;
+  bottom: -0.04rem; /* sits just below the baseline without crowding the platform meta */
+  left: 0;
+  width: 48px; /* shortened editorial underline */
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.85);
+  opacity: 0;
+  transition: opacity 400ms var(--ease-editorial);
+}
+
+.pagination-item.active .title-text::after {
+  opacity: 1;
+}
+
+/* Active Project Vertical Spacing transition */
+.pagination-item .chapter-meta {
+  margin-top: 0.04rem;
+  transition: margin-top 300ms var(--ease-editorial);
+}
+
+.pagination-item.active .chapter-meta {
+  margin-top: 0.08rem; /* 2-3px more vertical spacing when active */
+}
+
+
+
+.directed-by {
+  /* t-meta: platform + year are archive data, not navigation */
+  font-family: var(--type-sans);
+  font-size:   var(--scale-micro);
+  font-weight: var(--weight);
+  letter-spacing: var(--track-meta);
+  color: rgba(255, 255, 255, var(--tone-ghost));
+  margin-top: .02rem;
+  line-height: var(--lead-tight);
+}
+
+.view-project-label {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  font-family: var(--type-sans);
+  font-size: var(--scale-micro);
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  opacity: 0;
+  transform: translateY(2px);
+  transition: opacity 450ms var(--ease-editorial), transform 450ms var(--ease-editorial);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.pagination-item:hover .view-project-label {
+  opacity: 0.85;
+  transform: translateY(4px);
+}
+
+/* Video Controls */
+.video-controls {
+  position: fixed;
+  bottom: 1.55rem;
+  left: .38rem;
+  z-index: 100;
+  display: flex;
+  gap: .2rem;
+  align-items: center;
+  transition: opacity 800ms var(--ease-editorial);
+}
+
+@media screen and (max-width: 768px) {
+  .video-controls {
+    left: auto !important;
+    right: 1.5rem !important;
+    bottom: calc(2.5rem + env(safe-area-inset-bottom, 0px)) !important;
+    gap: 1.5rem !important;  /* more breathing room between buttons */
+    z-index: 150 !important; /* well above anything else */
+  }
+}
+
+.video-control-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.65; /* increased resting visibility */
+  transition: opacity 900ms var(--ease-editorial);
+}
+
+.video-control-btn:hover {
+  opacity: 1; /* only visible on hover */
+}
+
+.video-control-btn svg {
+  width: 18px;  /* fixed px — rem is too small at mobile font scale */
+  height: 18px;
+}
+
+@media screen and (max-width: 768px) {
+  .video-control-btn svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+  .video-control-btn {
+    opacity: 1 !important; /* fully visible on mobile */
+    padding: 8px !important;  /* large tap target */
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+}
+
+/* Hide Timeline and Controls when Overlay Menu is active */
+.has-active-overlay .pagination-container,
+.has-active-overlay .video-controls {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+/* Full Screen Overlay Panel */
+.overlay-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 200; /* must be above header (100) so close button is clickable */
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-start;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 900ms var(--ease-editorial);
+}
+
+.overlay-panel.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.overlay-backplate {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.65); /* dark cinematic transparency */
+  backdrop-filter: blur(25px) saturate(120%);
+  z-index: 1;
+}
+
+.overlay-body {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 1.6rem .38rem .38rem; /* aligned perfectly with grid boundaries */
+  display: flex;
+  flex-direction: column;
+}
+
+.overlay-close {
+  position: absolute;
+  top: .38rem;
+  right: .38rem;
+  background-color: var(--transparent-white);
+  color: #fff;
+  z-index: 10;
+}
+
+@media (hover: hover) {
+  .overlay-close:hover {
+    background-color: hsla(0, 0%, 100%, 0.3) !important;
+  }
+}
+
+.overlay-content {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.overlay-content::-webkit-scrollbar {
+  display: none;
+}
+
+/* Work Categories tab selectors */
+.work-categories {
+  display: flex;
+  gap: .4rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: .15rem;
+}
+
+.category-tab {
+  font-family: var(--ff-haas);
+  font-size: .11rem;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.4);
+  transition: color 0.4s ease;
+}
+
+.category-tab.active {
+  color: #fff;
+}
+
+.category-tab:hover {
+  color: #fff;
+}
+
+/* Work list grid layout */
+.work-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-top: .4rem;
+  max-width: 9rem;
+}
+
+.work-card {
+  display: flex;
+  flex-direction: column;
+  padding: .15rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 0.4s ease;
+}
+
+.work-card:hover {
+  opacity: 1;
+}
+
+.work-card-info {
+  display: flex;
+  align-items: baseline;
+  gap: .25rem;
+}
+
+.work-card-info .num {
+  width: .4rem;
+}
+
+.work-card-info .work-title {
+  font-family: var(--ff-canela);
+  font-size: .22rem;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.work-card-info .work-platform {
+  margin-left: auto;
+  font-family: var(--ff-haas);
+  font-size: .10rem;
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 300;
+}
+
+/* single Case Study Grid */
+.case-study {
+  max-width: 10rem;
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+}
+
+.case-study-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: .2rem;
+}
+
+.case-study-header .num {
+  font-size: .11rem;
+  opacity: 0.4;
+  margin-bottom: .05rem;
+  display: block;
+}
+
+.case-title {
+  font-family: var(--ff-canela);
+  font-size: .32rem;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+
+.case-subtitle {
+  font-family: var(--ff-haas);
+  font-size: .11rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.55);
+  margin-top: .08rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.case-study-grid {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: .8rem;
+}
+
+@media screen and (max-width: 768px) {
+  .case-study-grid {
+    grid-template-columns: 1fr;
+    gap: .4rem;
+  }
+}
+
+.section-label {
+  font-family: var(--ff-haas);
+  font-size: .09rem;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.4);
+  margin-bottom: .12rem;
+  display: block;
+}
+
+.serif-text {
+  font-family: var(--ff-canela);
+  font-size: .18rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.case-story-block {
+  margin-top: .4rem;
+}
+
+.credits-list {
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+  font-family: var(--ff-haas);
+  font-size: .11rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.credit-row {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: .08rem;
+}
+
+.credit-row .role-lbl {
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Story chapters list */
+.story-nav {
+  display: flex;
+  gap: .4rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: .15rem;
+  margin-bottom: .4rem;
+}
+
+.story-nav-tab {
+  font-family: var(--ff-haas);
+  font-size: .11rem;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.4);
+  transition: color 0.4s ease;
+}
+
+.story-nav-tab.active {
+  color: #fff;
+}
+
+.story-nav-tab:hover {
+  color: #fff;
+}
+
+/* Horizontal Chapters slider */
+.chapters-slider {
+  display: flex;
+  gap: .7rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: .4rem;
+  scrollbar-width: none;
+}
+
+.chapters-slider::-webkit-scrollbar {
+  display: none;
+}
+
+.chapter-slide {
+  flex: 0 0 3.8rem;
+  scroll-snap-align: start;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  padding-right: .5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.chapter-num {
+  font-family: var(--ff-haas);
+  font-size: .09rem;
+  opacity: 0.35;
+  margin-bottom: .08rem;
+}
+
+.chapter-title {
+  font-family: var(--ff-canela);
+  font-size: .22rem;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  color: #fff;
+  margin-bottom: .18rem;
+}
+
+.chapter-desc {
+  font-size: .15rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Journal List & Reader styles */
+.journal-list {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  max-width: 9rem;
+}
+
+.journal-row {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding-bottom: .2rem;
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 0.4s ease;
+}
+
+.journal-row:hover {
+  opacity: 1;
+}
+
+.journal-date {
+  font-family: var(--ff-haas);
+  font-size: .09rem;
+  opacity: 0.4;
+  margin-bottom: .05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.journal-title {
+  font-family: var(--ff-canela);
+  font-size: .22rem;
+  font-weight: 300;
+  color: #fff;
+  margin-bottom: .08rem;
+}
+
+.journal-excerpt {
+  font-size: .15rem;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.4;
+}
+
+.journal-reader {
+  max-width: 7.5rem;
+  margin: 0 auto;
+  padding-bottom: .5rem;
+}
+
+.reader-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: .25rem;
+  margin-bottom: .3rem;
+}
+
+.reader-title {
+  font-family: var(--ff-canela);
+  font-size: .36rem;
+  font-weight: 300;
+  color: #fff;
+  margin-top: .05rem;
+}
+
+.reader-body {
+  font-size: .18rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.reader-excerpt {
+  font-size: .2rem;
+  color: #fff;
+  margin-bottom: .25rem;
+  line-height: 1.5;
+}
+
+/* Contact Overlay Styles */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: .5rem .8rem;
+  max-width: 9rem;
+  margin-top: .4rem;
+}
+
+@media screen and (max-width: 768px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: .4rem;
+  }
+}
+
+.contact-grid-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: .15rem;
+}
+
+.contact-value {
+  font-family: var(--ff-canela);
+  font-size: .22rem;
+  font-weight: 300;
+  color: #fff;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+.contact-value:hover {
+  opacity: 0.6;
+}
+
+/* Simple Empty Message styles */
+.empty-message {
+  font-family: var(--ff-canela);
+  font-size: .18rem;
+  opacity: 0.4;
+}
+
+/* Fade animation */
+.animate-fade {
+  animation: overlayFadeIn 0.5s var(--ease-editorial);
+}
+
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Cinematic Idle State Override */
+.is-idle header.page-header {
+  opacity: 0.55; /* Navigation fades from 80% to 55% */
+  pointer-events: none;
+}
+
+.is-idle .pagination-container {
+  opacity: 0.45; /* Timeline fades slightly */
+  pointer-events: none;
+}
+
+.is-idle .video-controls {
+  opacity: 0.25; /* Controls fade out to emphasize the film */
+  pointer-events: none;
+}
+
+

@@ -1,0 +1,60 @@
+/* Project Domain Language – Chapter Typography Classes */
+
+/* HARMAN SINGHA wordmark — Cormorant Garamond Medium */
+.chapter-wordmark {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: var(--scale-display);
+  font-weight: 500; /* Medium */
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: rgba(255, 255, 255, 1);
+
+  font-kerning: normal;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  font-optical-sizing: auto;
+}
+
+/* Film titles — Cormorant Garamond Regular */
+.chapter-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: var(--scale-headline);
+  font-weight: 400; /* Regular */
+  letter-spacing: -0.01em;
+  line-height: var(--lead-title);
+  color: rgba(255, 255, 255, var(--tone-full));
+}
+
+/* Platform & Year — Inter Regular */
+.chapter-meta {
+  font-family: "Inter", sans-serif;
+  font-size: var(--scale-label);
+  font-weight: 400; /* Regular */
+  letter-spacing: 0.08em;
+  line-height: var(--lead-tight);
+  color: rgba(255, 255, 255, 0.25); /* ghosted */
+}
+
+/* Body / intro copy — Cormorant Garamond Regular */
+.chapter-intro {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: var(--scale-body);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: var(--lead-body);
+  color: rgba(255, 255, 255, var(--tone-high));
+}
+
+/* Navigation UI elements — Inter Medium */
+.chapter-navigation {
+  font-family: "Inter", sans-serif;
+  font-size: var(--scale-label);
+  font-weight: 500; /* Medium */
+  letter-spacing: var(--track-wide);
+  line-height: var(--lead-tight);
+  color: rgba(255, 255, 255, var(--tone-mid));
+}
+
+.chapter-overline {
+  /* placeholder for future overline styling */
+}
