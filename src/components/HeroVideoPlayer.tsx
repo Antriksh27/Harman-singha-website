@@ -126,34 +126,36 @@ export default function HeroVideoPlayer({
   };
 
   return (
-    <div className="home_slider">
-      <div className="splide home-splide">
-        <div className="splide__track">
-          <ul className="splide__list">
-            {projects.map((project, index) => (
-              <li key={project.id} className="splide__slide">
-                <video
-                  ref={(el) => {
-                    videoRefs.current[index] = el;
-                  }}
-                  preload="auto" /* Force eager buffering */
-                  className="media-item"
-                  poster={project.poster}
-                  muted={isMuted}
-                  playsInline
-                  src={project.video}
-                  style={{
-                    opacity: index === currentIndex ? 1 : 0,
-                    transition: "opacity 900ms cubic-bezier(.22,.61,.36,1)", /* matching art direction easing */
-                    zIndex: index === currentIndex ? 2 : 1,
-                  }}
-                />
-              </li>
-            ))}
-          </ul>
-        </div>
+    <>
+      <div className="home_slider">
+        <div className="splide home-splide">
+          <div className="splide__track">
+            <ul className="splide__list">
+              {projects.map((project, index) => (
+                <li key={project.id} className="splide__slide">
+                  <video
+                    ref={(el) => {
+                      videoRefs.current[index] = el;
+                    }}
+                    preload="auto" /* Force eager buffering */
+                    className="media-item"
+                    poster={project.poster}
+                    muted={isMuted}
+                    playsInline
+                    src={project.video}
+                    style={{
+                      opacity: index === currentIndex ? 1 : 0,
+                      transition: "opacity 900ms cubic-bezier(.22,.61,.36,1)", /* matching art direction easing */
+                      zIndex: index === currentIndex ? 2 : 1,
+                    }}
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
 
-        <div className="overlay"></div>
+          <div className="overlay"></div>
+        </div>
       </div>
 
       <VideoControls
@@ -162,6 +164,6 @@ export default function HeroVideoPlayer({
         onTogglePlay={togglePlay}
         onToggleMute={toggleMute}
       />
-    </div>
+    </>
   );
 }
